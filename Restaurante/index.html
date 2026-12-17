@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurante Le Château</title>
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+  <header>
+    <h1>Restaurante Le Château</h1>
+    <nav>
+      <ul>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#contacto">Reservas</a></li>
+         <li><a href="../index.html">Inicio</a></li>
+      </ul>
+    </nav>
+    <div id="carrito-info">
+      <a href="carrito.html">🛒 Productos en el carrito: <span id="contador-carrito">0</span></a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Una experiencia gastronómica inolvidable</h2>
+    <p>Alta cocina, ambiente sofisticado, servicio excepcional.</p>
+  </section>
+
+<section id="menu">
+  <h2>Menú</h2>
+  <div class="menu-items">
+
+    <div class="item">
+      <img src="imagenes/entrecot-de-ternera-a-la-parrilla.jpg" alt="Entrecot a la parrilla">
+      <h3>Entrecot a la parrilla</h3>
+      <p>Con salsa de vino tinto y papas trufadas.</p>
+      <span>$9500</span><br>
+      <button onclick="agregarAlCarrito('Entrecot a la parrilla', 9500)">Agregar al carrito</button>
+    </div>
+
+    <div class="item">
+      <img src="imagenes/Risotto.jpg" alt="Risotto de hongos">
+      <h3>Risotto de hongos</h3>
+      <p>Con parmesano y aceite de trufa.</p>
+      <span>$7800</span><br>
+      <button onclick="agregarAlCarrito('Risotto de hongos', 7800)">Agregar al carrito</button>
+    </div>
+
+    <div class="item">
+      <img src="imagenes/salmon-horno-limon.jpg" alt="Salmón al horno">
+      <h3>Salmón al horno</h3>
+      <p>Acompañado con vegetales grillados.</p>
+      <span>$8900</span><br>
+      <button onclick="agregarAlCarrito('Salmón al horno', 8900)">Agregar al carrito</button>
+    </div>
+
+    <div class="item">
+      <img src="imagenes/Profesionalhoreca-SORRENTINOS.gif" alt="Pasta artesanal">
+      <h3>Pasta artesanal</h3>
+      <p>Fettuccine casero con salsa cremosa de champiñones.</p>
+      <span>$8200</span><br>
+      <button onclick="agregarAlCarrito('Pasta artesanal', 8200)">Agregar al carrito</button>
+    </div>
+
+    <div class="item">
+      <img src="imagenes/square-1200.png" alt="Pizza gourmet">
+      <h3>Pizza gourmet</h3>
+      <p>Base fina con jamón crudo, rúcula y parmesano.</p>
+      <span>$7600</span><br>
+      <button onclick="agregarAlCarrito('Pizza gourmet', 7600)">Agregar al carrito</button>
+    </div>
+
+    <div class="item">
+      <img src="imagenes/23270.jpg" alt="Ceviche de mariscos">
+      <h3>Ceviche de mariscos</h3>
+      <p>Fresco, ácido y lleno de sabor latinoamericano.</p>
+      <span>$7900</span><br>
+      <button onclick="agregarAlCarrito('Ceviche de mariscos', 7900)">Agregar al carrito</button>
+    </div>
+
+    <div class="item">
+      <img src="imagenes/burguer4.jpg" alt="Hamburguesa gourmet">
+      <h3>Hamburguesa gourmet</h3>
+      <p>Con queso brie, cebolla caramelizada y papas rústicas.</p>
+      <span>$7200</span><br>
+      <button onclick="agregarAlCarrito('Hamburguesa gourmet', 7200)">Agregar al carrito</button>
+    </div>
+
+    <div class="item">
+      <img src="imagenes/tacos-mexicanos-tradicionales.jpeg" alt="Tacos mexicanos">
+      <h3>Tacos mexicanos</h3>
+      <p>De carne asada, guacamole y salsa picante.</p>
+      <span>$6800</span><br>
+      <button onclick="agregarAlCarrito('Tacos mexicanos', 6800)">Agregar al carrito</button>
+    </div>
+
+    <div class="item">
+      <img src="imagenes/sushi-variado-tradicional_91be2c41_600x600.jpg" alt="Sushi variado">
+      <h3>Sushi variado</h3>
+      <p>Rolls clásicos, nigiris y sashimi fresco.</p>
+      <span>$9100</span><br>
+      <button onclick="agregarAlCarrito('Sushi variado', 9100)">Agregar al carrito</button>
+    </div>
+
+  </div>
+</section>
+
+  <section id="contacto">
+  <h2>Reservá tu mesa</h2>
+  <form action="https://formsubmit.co/milenagiudice2007@gmail.com" method="POST">
+    <!-- Configuraciones invisibles -->
+    <input type="hidden" name="_captcha" value="false">
+   <input type="hidden" name="_next" value="https://mgiudice2007.github.io/portfolio-web/Restaurante/gracias.html">
+
+
+    <!-- Campos visibles -->
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="email">Correo electrónico:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="mensaje">Mensaje:</label>
+    <textarea id="mensaje" name="mensaje" required></textarea>
+
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+
+<script src="script.js"></script>
+
+<a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="btn-ir-arriba" title="Volver arriba">↑</a>
+
+
+
+  <footer>
+    <p>&copy; 2025 Restaurante Le Château. Todos los derechos reservados.</p>
+  </footer>
+
+
+</body>
+</html>

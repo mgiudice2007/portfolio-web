@@ -1,0 +1,248 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  background-image: url("imagenes/fondos-elegantes-para-fotos-hd.jpg"); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+  color: #fff;
+  display: flex;
+}
+
+
+/* SIDEBAR */
+.sidebar {
+  width: 200px;
+  height: 100vh;
+  background: #1c1c1c;
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin: 50px 0;
+}
+
+.sidebar a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+  writing-mode: horizontal-tb; 
+  transform: none; 
+}
+
+.sidebar a:hover {
+  color: #fff;
+}
+
+/* MAIN LAYOUT */
+main {
+  margin-left: 30px;
+  width: calc(60% - 60px);
+}
+
+/* SECCIONES */
+.seccion {
+  min-height: 30vh;
+  padding: 80px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.inicio {
+  background: #000;
+  text-align: center;
+}
+
+.inicio img {
+  margin-top: 80px;
+  width: 100%;
+  border-radius: 30px;
+}
+
+/* TRABAJOS */
+.trabajos .galeria {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.trabajos img {
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trabajos img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* FORMULARIO */
+form {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 30px auto; 
+}
+
+
+input, textarea {
+  padding: 40px;
+  border: none;
+  border-radius: 5px;
+}
+
+button {
+  padding: 30px;
+  background: #555;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #777;
+}
+
+/* FOOTER */
+footer {
+  background: #0e0e0e;
+  padding: 10px;
+  text-align: center;
+  position: relative;
+}
+
+.redes img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: inline-block;
+  margin: 0 10px;
+}
+
+
+.flecha {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: #fff;
+  font-size: 35px;
+  text-decoration: none;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 150px;
+  }
+
+  main {
+    margin-left: 150px;
+    width: calc(100% - 150px);
+  }
+
+  .inicio img {
+    width: 80%;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 10px 0;
+  }
+
+  .sidebar ul {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .sidebar li {
+    margin: 0;
+  }
+
+  main {
+    margin-left: 0;
+    width: 100%;
+    padding: 10px;
+  }
+
+  .inicio img {
+    width: 90%;
+  }
+
+  .trabajos img {
+    width: 90px;
+    height: 90px;
+  }
+
+  form {
+    padding: 0 15px;
+  }
+}
+
+/*Computadoras */
+@media (min-width: 1200px) {
+  main {
+    max-width: 1200px;
+    margin-left: 200px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+
+.inicio h1 {
+  font-size: 60px; 
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.inicio p {
+  font-size: 19px;
+  font-weight: 400;
+  color: #ccc;
+}
+
+
+.seccion {
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 80px 20px;
+  border-radius: 15px;
+  margin: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}

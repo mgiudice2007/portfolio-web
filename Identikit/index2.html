@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego de Adivinar la Manzana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="imagenes/red-bow-ribbon-beautiful-ribbon-3d-realistic-free-png.webp" type="image/x-icon">
+<link rel="stylesheet" href="estilos.css">
+
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">INICIO</a>
+    <a href="table.html">TABLA</a>
+    <a href="index2.html">JUEGO</a>
+    <a href="playlist.html">CANCIÓN</a>
+    <a href="../TP2/index.html">BLOG</a>
+    <a href="../TP3/index.html">LINKTREE</a>
+  </nav>
+
+  <h1>¡Adivina dónde está la manzana!</h1>
+  <p id="rounds">Ronda 1 de 10</p>
+
+  <div class="container">
+    <div class="box" id="box1" onclick="guess(1)"></div>
+    <div class="box" id="box2" onclick="guess(2)"></div>
+  </div>
+
+  <button onclick="nextRound()">Siguiente Ronda</button>
+
+  <p id="result"></p>
+
+  <script>
+    let round = 1;
+    let correctBox = 0;
+    let roundsLeft = 10;
+
+    function nextRound() {
+      if (roundsLeft > 0) {
+        document.getElementById("rounds").innerText = `Ronda ${round} de 10`;
+        document.getElementById("result").innerText = "";
+        round++;
+        roundsLeft--;
+        correctBox = Math.floor(Math.random() * 2) + 1;
+        document.getElementById("box1").style.backgroundColor = "#e0e0e0";
+        document.getElementById("box2").style.backgroundColor = "#e0e0e0";
+        document.getElementById("box1").style.backgroundImage = "";
+        document.getElementById("box2").style.backgroundImage = "";
+      } else {
+        document.getElementById("result").innerText = "¡Juego terminado!";
+        document.getElementById("rounds").innerText = "";
+      }
+    }
+
+    function guess(box) {
+      if (box === correctBox) {
+        document.getElementById("result").innerText = "¡Correcto! La manzana está aquí.";
+        let boxElement = document.getElementById("box" + box);
+        boxElement.style.backgroundImage = "url('imagenes/apple-1986660_960_720.webp')";
+        boxElement.style.backgroundColor = "#4CAF50"; 
+        boxElement.style.backgroundSize = "contain";  
+        boxElement.style.backgroundPosition = "center"; 
+        boxElement.style.backgroundRepeat = "no-repeat"; 
+      } else {
+        document.getElementById("result").innerText = "¡Incorrecto! Prueba otra vez.";
+        document.getElementById("box" + box).style.backgroundColor = "#f44336"; 
+      }
+    }
+
+    nextRound(); 
+  </script>
+
+</body>
+</html>

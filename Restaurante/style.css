@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #111;
+  color: #fff;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #1a1a1a;
+  padding: 1em;
+  text-align: center;
+}
+
+header h1 {
+  color: #e6b800;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #e6b800;
+}
+
+#carrito-info {
+  margin-top: 2rem;
+  font-weight: bold;
+}
+
+#carrito-info a {
+  color: #e6b800;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: url('https://source.unsplash.com/1600x600/?restaurant') no-repeat center/cover;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+section {
+  padding: 2rem 1rem;
+  display: block;
+}
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #e6b800;
+}
+
+.menu-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.item {
+  background-color: #222;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.item h3 {
+  color: #e6b800;
+  margin-bottom: 0.5rem;
+}
+
+.item span {
+  font-weight: bold;
+  color: #ccc;
+}
+
+.item button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: #e6b800;
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.item button:hover {
+  background-color: #ffcc00;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 500px;
+  margin: auto;
+  width: 100%;
+}
+
+input, textarea {
+  padding: 0.75rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+button {
+  background-color: #e6b800;
+  color: #000;
+  padding: 0.75rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ffcc00;
+}
+
+footer {
+  background-color: #1a1a1a;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.gracias {
+  text-align: center;
+  padding: 5rem 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gracias a {
+  background-color: #e6b800;
+  color: #000;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.gracias a:hover {
+  background-color: #ffcc00;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu-items {
+    grid-template-columns: 1fr;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.btn-ir-arriba {
+  display: inline-block;
+  background-color: yellow;
+  color: black;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 1.2rem;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  cursor: pointer;
+  margin: 20px auto 40px 20px; 
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #111;
+  color: #fff;
+}
+
+
+.btn-volver {
+  background-color: #e6b800;
+  color: #000;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none; /* para el <a> */
+  display: inline-block;
+  margin: 1.5rem 2rem; /* margen arriba y laterales */
+}
+.btn-volver:hover {
+  background-color: #ffcc00;
+}
+
+
+
+

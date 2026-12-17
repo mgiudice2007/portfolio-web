@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galería de Paisajes</title>
+  <link rel="icon" href="imagenes/red-bow-ribbon-beautiful-ribbon-3d-realistic-free-png.webp" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 2rem 0 1rem;
+      font-size: 3rem;
+    }
+
+    .gallery-container {
+      width: 90%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .gallery-container img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-container img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .modal img {
+      width: 90%;
+      max-width: 800px;
+      border-radius: 12px;
+    }
+
+    .modal .close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 40px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .modal .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 50px;
+      color: white;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .modal .prev {
+      left: 30px;
+    }
+
+    .modal .next {
+      right: 30px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .modal .nav-arrow {
+        font-size: 40px;
+        padding: 8px;
+      }
+    }
+
+    .flecha-subir {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 2.5rem;
+  background: var(--rosa);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+}
+
+.flecha-subir:hover {
+  background: var(--rosa-oscuro);
+  transform: translateY(-5px);
+}
+  </style>
+</head>
+<body>
+
+  <h1>Galería de Paisajes</h1>
+
+  <div class="gallery-container" id="gallery">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Bosque" onclick="openModal(0)">
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e" alt="Montañas" onclick="openModal(1)">
+    <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0" alt="Acantilado" onclick="openModal(2)">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Nieve" onclick="openModal(3)">
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <span class="nav-arrow prev" onclick="changeImage(-1)">&#8592;</span>
+    <img id="modalImg" src="" alt="Imagen ampliada">
+    <span class="nav-arrow next" onclick="changeImage(1)">&#8594;</span>
+  </div>
+
+  <script>
+    const images = Array.from(document.querySelectorAll(".gallery-container img"));
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+
+    let currentIndex = 0;
+
+    function openModal(index) {
+      currentIndex = index;
+      showImage();
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    function showImage() {
+      modalImg.src = images[currentIndex].src;
+      modalImg.alt = images[currentIndex].alt;
+    }
+
+    function changeImage(direction) {
+      currentIndex = (currentIndex + direction + images.length) % images.length;
+      showImage();
+    }
+
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight') changeImage(1);
+      if (e.key === 'ArrowLeft') changeImage(-1);
+    });
+  </script>
+  <a href="index.html" class="flecha-subir" title="Volver al inicio">🔙</a>
+</body>
+</html>

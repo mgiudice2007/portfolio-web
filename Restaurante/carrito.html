@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrito de compras</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<section>
+  <h2>Formulario de contacto</h2>
+  <form action="https://formsubmit.co/milenagiudice2007@gmail.com" method="POST">
+    <!-- Configuraciones invisibles -->
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://mgiudice2007.github.io/portfolio-web/Restaurante/gracias.html">
+
+    <!-- Este campo se usará para enviar el resumen del carrito -->
+    <input type="hidden" name="Resumen del pedido" id="carritoResumen">
+
+    <!-- Campos del usuario -->
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="email">Correo electrónico:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="mensaje">Mensaje:</label>
+    <textarea id="mensaje" name="mensaje" required></textarea>
+
+    <!-- Vista previa del carrito (esto no se envía) -->
+    <h3>Resumen del carrito</h3>
+    <ul id="lista-carrito"></ul>
+    <p><strong>Total: $<span id="total-carrito">0</span></strong></p>
+
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+<script>
+  // Cargar y mostrar el carrito al entrar a carrito.html
+  document.addEventListener('DOMContentLoaded', () => {
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    const listaCarrito = document.getElementById('lista-carrito');
+    const totalCarrito = document.getElementById('total-carrito');
+
+    let total = 0;
+    carrito.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = `${item.nombre} - $${item.precio}`;
+      listaCarrito.appendChild(li);
+      total += parseFloat(item.precio);
+    });
+
+    totalCarrito.textContent = total.toFixed(2);
+  });
+
+  // Enviar formulario con resumen del carrito
+  document.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const lista = document.querySelectorAll('#lista-carrito li');
+    const total = document.getElementById('total-carrito').textContent;
+
+    let resumen = '';
+    lista.forEach(item => {
+      resumen += `• ${item.textContent}\n`;
+    });
+
+    resumen += `\nTotal: $${total}`;
+    document.getElementById('carritoResumen').value = resumen;
+
+    this.submit();
+  });
+</script>
+
+<a href="index.html" class="btn-volver">Volver al Inicio</a>
+
+
+  <footer>
+    <p>&copy; 2025 Restaurante Le Château. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

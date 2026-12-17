@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora</title>
+  <link rel="icon" href="imagenes/red-bow-ribbon-beautiful-ribbon-3d-realistic-free-png.webp" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blanco: #fff;
+      --negro: #1a1a1a;
+      --gris: #f0f0f0;
+      --rosa: #e91e63;
+      --rosa-oscuro: #ad1457;
+    }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #000;
+  margin: 0;
+  padding: 2rem;
+  color: var(--negro);
+}
+html, body {
+  height: 100%;
+}
+
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: var(--blanco);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    p.descripcion {
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      color: #555;
+    }
+
+    .calculadora {
+      background-color: var(--gris);
+      padding: 1.5rem;
+      border-radius: 15px;
+    }
+
+    .pantalla {
+      background: var(--negro);
+      color: #0f0;
+      padding: 1rem;
+      text-align: right;
+      font-size: 2rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .teclado {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .teclado button {
+      padding: 1rem;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--blanco);
+      color: var(--negro);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .teclado button:hover {
+      background-color: var(--rosa);
+      color: var(--blanco);
+    }
+
+    .teclado .operador {
+      background-color: var(--rosa-oscuro);
+      color: var(--blanco);
+    }
+
+    .teclado .operador:hover {
+      background-color: var(--rosa);
+    }
+
+    @media screen and (max-width: 600px) {
+  .container {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .pantalla {
+    font-size: 1.5rem;
+    padding: 0.8rem;
+  }
+
+  .teclado button {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+}
+.flecha-subir {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 2.5rem;
+  background: var(--rosa);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+}
+
+.flecha-subir:hover {
+  background: var(--rosa-oscuro);
+  transform: translateY(-5px);
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Calculadora</h1>
+    <p class="descripcion">
+      Esta calculadora permite realizar operaciones básicas como suma, resta, multiplicación y división. 
+    </p>
+
+    <div class="calculadora">
+      <div id="pantalla" class="pantalla">0</div>
+      <div class="teclado">
+        <button onclick="borrarTodo()">C</button>
+        <button onclick="borrarUltimo()">←</button>
+        <button onclick="calcularRaiz()">√</button>
+        <button class="operador" onclick="insertar('/')">÷</button>
+
+        <button onclick="insertar('7')">7</button>
+        <button onclick="insertar('8')">8</button>
+        <button onclick="insertar('9')">9</button>
+        <button class="operador" onclick="insertar('*')">×</button>
+
+        <button onclick="insertar('4')">4</button>
+        <button onclick="insertar('5')">5</button>
+        <button onclick="insertar('6')">6</button>
+        <button class="operador" onclick="insertar('-')">−</button>
+
+        <button onclick="insertar('1')">1</button>
+        <button onclick="insertar('2')">2</button>
+        <button onclick="insertar('3')">3</button>
+        <button class="operador" onclick="insertar('+')">+</button>
+
+        <button onclick="insertar('0')">0</button>
+        <button onclick="insertar('.')">.</button>
+        <button onclick="insertar('%')">%</button>
+        <button class="operador" onclick="calcularResultado()">=</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pantalla = document.getElementById('pantalla');
+
+    function insertar(valor) {
+      if (pantalla.innerText === '0') {
+        pantalla.innerText = valor;
+      } else {
+        pantalla.innerText += valor;
+      }
+    }
+
+    function borrarTodo() {
+      pantalla.innerText = '0';
+    }
+
+    function borrarUltimo() {
+      pantalla.innerText = pantalla.innerText.slice(0, -1) || '0';
+    }
+
+    function calcularRaiz() {
+      try {
+        let valor = eval(pantalla.innerText);
+        pantalla.innerText = Math.sqrt(valor).toFixed(4);
+      } catch {
+        pantalla.innerText = 'Error';
+      }
+    }
+
+    function calcularResultado() {
+      try {
+        let expresion = pantalla.innerText;
+
+    
+        expresion = expresion.replace(/(\d+(\.\d+)?)%/g, (match, num) => {
+          return `(${parseFloat(num) / 100})`;
+        });
+
+        let resultado = eval(expresion);
+        pantalla.innerText = parseFloat(resultado.toFixed(4));
+      } catch {
+        pantalla.innerText = 'Error';
+      }
+    }
+  </script>
+
+  <a href="index.html" class="flecha-subir" title="Volver al inicio">🔙</a>
+
+</body>
+</html>
